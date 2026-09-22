@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Fekra Haute Library — LIGHT LUXURY variant (ivory & gold) */
+  --bg: #f3ede4;
+  --surface: #f3ede4;
+  --surface-dim: #f7f1e8;
+  --card: #ffffff;
+  --card-2: #f2e6d5;
+  --card-hi: #e3cfb0;
+  --gold: #a61c1f;
+  --gold-soft: #7a1512;
+  --gold-dark: #7a0009;
+  --on-primary: #ffffff;
+  --cream: #2c2418;
+  --muted: #7a6d55;
+  --muted-2: #a99a7c;
+  --border-gold: rgba(142, 112, 109, 0.35);
+  --border-soft: rgba(120, 120, 120, 0.22);
+  --border-hair: rgba(30, 26, 22, 0.14);
+  --success: #2f7a4f;
+  --success-bg: rgba(58, 166, 106, 0.14);
+  --danger: #b23a2e;
+  --danger-bg: rgba(178, 58, 46, 0.1);
+  --warning: #8a5a10;
+  --warning-bg: rgba(200, 150, 44, 0.15);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Manrope', sans-serif;
+  background: radial-gradient(ellipse at 50% -20%, rgba(200,150,44,0.10) 0%, rgba(247,241,227,0) 65%), var(--surface);
+  min-height: 100vh;
+  color: var(--cream);
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, h4 {
+  font-family: 'Bodoni Moda', serif;
+  margin: 0 0 10px;
+  color: #3a1210;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+#app { min-height: 100vh; }
+.fk-main { max-width: 960px; margin: 0 auto; padding: 16px 16px 100px; }
+
+.fk-boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.fk-boot__logo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-gold); box-shadow: 0 8px 24px rgba(200,150,44,0.22); background: var(--card); padding: 6px; }
+.fk-boot__spinner { width: 26px; height: 26px; border: 3px solid var(--card-2); border-top-color: var(--gold); border-radius: 50%; animation: fk-spin 0.9s linear infinite; }
+@keyframes fk-spin { to { transform: rotate(360deg); } }
+
+.fk-topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: rgba(250,245,234,0.9); border-bottom: 1px solid var(--border-hair); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); }
+.fk-topbar__brand { display: flex; align-items: center; gap: 10px; background: none; border: none; cursor: pointer; color: inherit; padding: 0; }
+.fk-topbar__logo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-gold); background: var(--card); padding: 3px; }
+.fk-topbar__name { font-family: 'Bodoni Moda', serif; font-size: 17px; font-weight: 600; color: #3a1210; }
+.fk-topbar__icon-btn { position: relative; background: var(--card); border: 1px solid var(--border-hair); color: var(--gold-soft); width: 38px; height: 38px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+.fk-badge { position: absolute; top: -4px; left: -4px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 800; border-radius: 999px; padding: 1px 5px; }
+
+.fk-panel {
+  background: linear-gradient(160deg, var(--card) 0%, var(--card) 100%);
+  border: 1px solid var(--border-gold);
+  border-bottom-color: var(--border-soft);
+  border-left-color: var(--border-soft);
+  border-radius: 1.25rem;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 28px -12px rgba(90, 66, 20, 0.18);
+}
+.fk-panel--narrow { max-width: 460px; margin-left: auto; margin-right: auto; }
+.fk-panel--center { text-align: center; }
+
+.fk-field { display: block; margin-bottom: 14px; }
+.fk-field span { display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+.fk-field input, .fk-field select, .fk-field textarea {
+  width: 100%; padding: 13px 15px; border-radius: 0.75rem; border: 1px solid var(--border-hair);
+  background: #fffdf9; color: var(--cream); font-family: inherit; font-size: 15px;
+  transition: box-shadow .2s, border-color .2s, background .2s;
+}
+.fk-field input:focus, .fk-field select:focus, .fk-field textarea:focus {
+  outline: none; border-color: var(--gold); background: #fff;
+  box-shadow: 0 0 0 3px rgba(200,150,44,0.14);
+}
+
+.fk-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 22px; border-radius: 0.5rem; border: 1px solid var(--border-hair);
+  background: var(--card-2); color: var(--gold-soft); font-family: 'Manrope', sans-serif; font-weight: 700;
+  font-size: 15px; cursor: pointer; transition: transform .12s, box-shadow .12s, opacity .12s;
+}
+.fk-btn:hover { transform: translateY(-1px); }
+.fk-btn:active { transform: scale(0.98); }
+.fk-btn--primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 50%, var(--gold) 100%);
+  color: var(--on-primary); border: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 6px 20px -6px rgba(120,90,2,0.35);
+  font-weight: 800;
+}
+.fk-btn--primary::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform: skewX(-20deg);
+  animation: fk-shimmer 3.2s ease-in-out infinite;
+}
+@keyframes fk-shimmer {
+  0% { left: -60%; }
+  55% { left: 130%; }
+  100% { left: 130%; }
+}
+.fk-btn--danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(178,58,46,0.25); }
+.fk-btn--ghost { background: transparent; border-color: var(--border-hair); }
+.fk-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.fk-btn--block { width: 100%; }
+.fk-btn--sm { padding: 8px 14px; font-size: 13px; border-radius: 0.5rem; }
+
+.fk-error { color: var(--danger); font-size: 13.5px; margin: 6px 0; background: var(--danger-bg); padding: 8px 12px; border-radius: 8px; }
+.fk-muted { color: var(--muted); font-size: 13.5px; }
+
+.fk-search { position: sticky; top: 66px; z-index: 15; background: var(--surface); padding: 10px 0; }
+.fk-search input { width: 100%; padding: 14px 18px; border-radius: 9999px; border: 1px solid var(--border-hair); background: #fff; color: var(--cream); font-size: 15px; }
+.fk-search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,150,44,0.14); }
+
+.fk-chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 14px; }
+.fk-chip { flex: none; padding: 8px 18px; border-radius: 9999px; border: 1px solid var(--border-hair); background: #fff; color: var(--muted); font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; }
+.fk-chip.is-active { background: rgba(200,150,44,0.14); color: var(--gold-soft); border-color: var(--gold); }
+
+.fk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (min-width: 620px) { .fk-grid { grid-template-columns: repeat(3, 1fr); } }
+.fk-book { background: var(--card); border: 1px solid var(--border-gold); border-bottom-color: var(--border-soft); border-radius: 1.125rem; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 22px -12px rgba(90,66,20,0.2); }
+.fk-book__img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--card-2); }
+.fk-book__body { padding: 12px 13px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.fk-book__tag { font-size: 10.5px; letter-spacing: 0.05em; color: var(--gold-soft); background: rgba(200,150,44,0.14); align-self: flex-start; padding: 3px 9px; border-radius: 999px; }
+.fk-book__name { font-family: 'Bodoni Moda', serif; font-size: 14.5px; font-weight: 600; line-height: 1.4; min-height: 38px; color: var(--cream); }
+.fk-book__price { font-family: 'Manrope', sans-serif; font-weight: 800; color: var(--gold-soft); font-size: 15px; margin-top: auto; }
+.fk-book__add { margin-top: 6px; }
+
+.fk-empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+
+.fk-cart-item { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--border-gold); border-radius: 1rem; padding: 12px; margin-bottom: 10px; }
+.fk-cart-item img { width: 56px; height: 72px; object-fit: cover; border-radius: 0.25rem 4px 4px 0; }
+.fk-cart-item__info { flex: 1; }
+.fk-stepper { display: flex; align-items: center; gap: 8px; }
+.fk-stepper button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-hair); background: #fff; color: var(--cream); cursor: pointer; }
+
+.fk-summary-row { display: flex; justify-content: space-between; padding: 7px 0; color: var(--muted); font-size: 14px; }
+.fk-summary-row.total { color: var(--gold-soft); font-weight: 800; font-size: 19px; font-family: 'Bodoni Moda', serif; border-top: 1px dashed var(--border-hair); margin-top: 8px; padding-top: 14px; }
+
+.fk-pay-method { display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--border-hair); border-radius: 1rem; margin-bottom: 10px; cursor: pointer; background: var(--card); transition: border-color .15s, background .15s; }
+.fk-pay-method.is-selected { border-color: var(--gold); background: rgba(200,150,44,0.08); box-shadow: 0 0 0 3px rgba(200,150,44,0.10); }
+.fk-pay-method__radio { width: 19px; height: 19px; border-radius: 50%; border: 2px solid var(--gold); flex: none; }
+.fk-pay-method.is-selected .fk-pay-method__radio { background: radial-gradient(circle, var(--gold) 45%, transparent 50%); }
+.fk-pay-method__details { font-size: 13px; color: var(--muted); margin-top: 3px; direction: ltr; text-align: right; }
+
+.fk-upload { border: 1px dashed var(--border-gold); border-radius: 1rem; padding: 24px; text-align: center; color: var(--muted); cursor: pointer; background: #fffaf0; }
+.fk-upload img { max-width: 100%; max-height: 160px; border-radius: 0.5rem; }
+
+.fk-order-card { background: var(--card); border: 1px solid var(--border-gold); border-radius: 1rem; padding: 15px; margin-bottom: 12px; }
+.fk-status { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 4px 11px; border-radius: 999px; }
+.fk-status--pending { background: var(--warning-bg); color: var(--gold-soft); }
+.fk-status--paid { background: var(--success-bg); color: var(--success); }
+.fk-status--rejected { background: var(--danger-bg); color: var(--danger); }
+.fk-status--cancelled { background: rgba(122,109,85,0.15); color: var(--muted-2); }
+
+.fk-bottomnav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: rgba(250,245,234,0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--border-hair); z-index: 20; }
+.fk-bottomnav button { flex: 1; background: none; border: none; color: var(--muted-2); padding: 10px 0 8px; font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; position: relative; }
+.fk-bottomnav button.is-active { color: var(--gold-soft); }
+.fk-bottomnav__icon { font-size: 19px; }
+.fk-bottomnav__count { position: absolute; margin-top: -18px; margin-right: -14px; background: var(--gold); color: #fff; font-size: 9px; font-weight: 800; border-radius: 999px; padding: 0 4px; }
+
+.fk-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid var(--gold); color: var(--cream); padding: 11px 22px; border-radius: 999px; font-size: 14px; z-index: 40; box-shadow: 0 16px 36px -10px rgba(90,66,20,0.35); }
+.fk-toast--error { border-color: var(--danger); }
+.fk-toast--success { border-color: var(--success); }
+
+table.fk-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.fk-table th, table.fk-table td { padding: 11px 8px; border-bottom: 1px solid var(--border-hair); text-align: right; }
+table.fk-table th { color: var(--muted); font-family: 'Manrope', sans-serif; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+.fk-thumb { width: 40px; height: 52px; object-fit: cover; border-radius: 4px; }
+.fk-toggle { width: 42px; height: 24px; border-radius: 999px; border: none; position: relative; cursor: pointer; background: #e7dcc0; }
+.fk-toggle.is-on { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
+.fk-toggle::after { content: ""; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.fk-toggle.is-on::after { transform: translateX(-18px); }
+
+.fk-modal-backdrop { position: fixed; inset: 0; background: rgba(44,32,18,0.35); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.fk-modal { background: var(--card); border: 1px solid var(--border-gold); border-radius: 1.25rem; padding: 22px; max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto; }
+
+#fk-print-area { display: none; }
+@media print {
+  #app, .fk-toast, .fk-bottomnav { display: none !important; }
+  #fk-print-area { display: block !important; background: #fff; color: #000; padding: 20px; }
+  #fk-print-area table { width: 100%; border-collapse: collapse; }
+  #fk-print-area th, #fk-print-area td { border: 1px solid #999; padding: 6px 8px; font-size: 12px; }
+}
+
+.fk-shell { display: flex; min-height: 100vh; }
+.fk-sidebar { width: 210px; flex: none; background: #fffdf8; border-left: 1px solid var(--border-hair); padding: 18px 12px; }
+.fk-sidebar__brand { display: flex; align-items: center; gap: 8px; padding: 0 6px 18px; }
+.fk-sidebar__brand img { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-gold); background: var(--card); padding: 3px; }
+.fk-sidebar__brand span { font-family: 'Bodoni Moda', serif; font-weight: 600; color: #3a1210; font-size: 15px; }
+.fk-sidebar button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: right; background: none; border: none; color: var(--muted); padding: 11px 12px; border-radius: 0.75rem; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; margin-bottom: 3px; }
+.fk-sidebar button.is-active { background: linear-gradient(135deg, rgba(200,150,44,0.16), rgba(200,150,44,0.05)); color: var(--gold-soft); }
+.fk-content { flex: 1; padding: 20px 26px 60px; max-width: 1080px; }
+.fk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.fk-stat { background: var(--card); border: 1px solid var(--border-gold); border-radius: 1rem; padding: 16px; }
+.fk-stat__num { font-family: 'Bodoni Moda', serif; font-size: 26px; font-weight: 700; color: var(--gold-soft); }
+.fk-stat__label { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+.fk-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.fk-toolbar input, .fk-toolbar select { padding: 10px 13px; border-radius: 0.75rem; border: 1px solid var(--border-hair); background: #fff; color: var(--cream); font-family: inherit; }
+@media (max-width: 760px) {
+  .fk-shell { flex-direction: column; }
+  .fk-sidebar { width: 100%; display: flex; overflow-x: auto; padding: 10px; }
+  .fk-sidebar__brand { display: none; }
+  .fk-sidebar button { flex: none; margin-bottom: 0; white-space: nowrap; }
+  .fk-content { padding: 16px; }
+}
+
+/* لمسة بريق احترافية إضافية على الكروت والمفاتيح (EL RAED gloss pass) */
+.fk-panel, .fk-book, .fk-stat, .fk-order-card, .fk-cart-item {
+  position: relative;
+  overflow: hidden;
+}
+.fk-panel::before, .fk-book::before, .fk-stat::before, .fk-order-card::before, .fk-cart-item::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0));
+  pointer-events: none;
+  z-index: 1;
+}
+.fk-toggle.is-on {
+  position: relative;
+  overflow: hidden;
+}
+.fk-toggle.is-on::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform: skewX(-20deg);
+  animation: fk-shimmer 3.2s ease-in-out infinite;
+}
